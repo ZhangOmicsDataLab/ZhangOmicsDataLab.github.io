@@ -2,5 +2,20 @@
 import { site } from '../data/site';
 ---
 <footer class="site-footer">
-  <p>&copy; {site.year} {site.name}. All rights reserved.</p>
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-name">{site.lab}</p>
+      <p>Computational methods for high-throughput omics data.</p>
+    </div>
+    <div>
+      <p class="footer-head">Address</p>
+      <p>{site.address.map((line, i) => (<>{i > 0 && <br />}{line}</>))}</p>
+    </div>
+    <div>
+      <p class="footer-head">Contact</p>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a><br />{site.phone}</p>
+      <p>{site.social.map((s, i) => (<>{i > 0 && ' · '}<a href={s.href}>{s.label}</a></>))}</p>
+    </div>
+  </div>
+  <div class="wrap footer-base">&copy; {site.year} {site.lab}, {site.institute}</div>
 </footer>

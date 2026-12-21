@@ -1,20 +1,41 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Card from '../components/Card.astro';
 import { site } from '../data/site';
+import publications from '../data/publications.json';
 
 const tools = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
-<Base title="Tools and Publications">
-  <section class="hero">
-    <h1>Tools and Publications</h1>
-    <p class="lead">Explore our latest innovative tools and publications.</p>
+<Base title="Tools & Publications">
+  <header class="page-head">
+    <h1>Tools &amp; Publications</h1>
+    <p class="lead">Open software from the group, and the papers that describe it.</p>
+  </header>
+
+  <section class="section split">
+    <h2 class="section-title">Software</h2>
+    <ul class="entries">
+      {tools.map((t) => (
+        <li>
+          <a class="entry-title" href={`/projects/${t.id}.html`}>{t.data.title}</a>
+          <p>{t.data.summary}</p>
+        </li>
+      ))}
+    </ul>
   </section>
-  <section class="card-grid">
-    <Card title="Publications" href={site.scholar} cta="Publications">Discover our Publications.</Card>
-    {tools.map((t) => (
-      <Card title={t.data.title} href={`/projects/${t.id}.html`} cta="More info">{t.data.summary}</Card>
-    ))}
+
+  <section class="section split">
+    <h2 class="section-title">Publications</h2>
+    <div>
+      <p class="minor-note">Selected recent papers. The full list is on <a href={site.scholar}>Google Scholar</a>.</p>
+      <ol class="pubs">
+        {publications.map((p) => (
+          <li>
+            <p class="pub-title"><a href={`https://doi.org/${p.doi}`}>{p.title}</a></p>
+            <p class="pub-meta">{p.authors.split(/(Zhang R)/).map((part) => part === 'Zhang R' ? <strong>{part}</strong> : part)}. <em>{p.journal}</em>, {p.year}.</p>
+          </li>
+        ))}
+      </ol>
+    </div>
   </section>
 </Base>

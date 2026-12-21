@@ -2,23 +2,35 @@
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import banner from '../assets/lab/team.jpg';
+import banner from '../assets/lab/group-2026.jpg';
+import lunch from '../assets/lab/group-lunch-2026.jpg';
 
 const members = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
 ---
-<Base title="Team">
-  <section class="hero">
-    <h1>Meet Our Team</h1>
-    <p class="lead">The experts behind our innovative research and tools.</p>
-    <Image class="banner" src={banner} alt="The team" widths={[600, 1000, 1500]} sizes="(max-width: 1000px) 100vw, 1000px" />
-  </section>
-  <section class="card-grid">
+<Base title="People">
+  <header class="page-head">
+    <h1>People</h1>
+    <p class="lead">The researchers and engineers behind our methods and tools.</p>
+  </header>
+  <ul class="people">
     {members.map((m) => (
-      <a class="card" href={`/team/${m.id}.html`}>
-        <Image class="avatar" src={m.data.photo} alt={m.data.name} width={200} height={200} />
-        <h2>{m.data.name}</h2>
-        <p class="role">{m.data.role}</p>
-      </a>
+      <li>
+        <a href={`/team/${m.id}.html`}>
+          <Image class="portrait" src={m.data.photo} alt="" width={320} height={320} />
+          <span class="person-name">{m.data.name}</span>
+          <span class="person-role">{m.data.role}</span>
+        </a>
+      </li>
     ))}
-  </section>
+  </ul>
+  <div class="gallery">
+    <figure>
+      <Image src={banner} alt="The team outside The James Hutton Institute" widths={[600, 1000]} sizes="(max-width: 860px) 100vw, 510px" />
+      <figcaption>The team at The James Hutton Institute, Invergowrie.</figcaption>
+    </figure>
+    <figure>
+      <Image src={lunch} alt="The team at a group lunch" widths={[600, 1000]} sizes="(max-width: 860px) 100vw, 510px" />
+      <figcaption>Team lunch.</figcaption>
+    </figure>
+  </div>
 </Base>

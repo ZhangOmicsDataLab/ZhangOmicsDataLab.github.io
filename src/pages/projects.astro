@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import funded from '../data/funded-projects.json';
 import { themes } from '../data/themes';
 import { aiIntro, aiProjects, aiTalks } from '../data/ai';
+import { translationIntro, sharp, milestones, training } from '../data/translation';
 
 const roles: Record<string, string> = { PI: 'Principal Investigator', 'Co-I': 'Co-Investigator' };
 // Newest first: by start year, then end year.
@@ -48,6 +49,26 @@ const grants = [...funded]
           <li><span class="talk-date">{t.date}</span><span><span class="talk-title">{t.title}</span>, <span class="talk-venue">{t.venue}</span></span></li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="section split" id="translation">
+    <h2 class="section-title">Translation</h2>
+    <div>
+      <p class="prose ai-intro">{translationIntro}</p>
+      <div class="spinout">
+        <p class="eyebrow">Spin-out</p>
+        <h3>{sharp.name}</h3>
+        <p>{sharp.text}</p>
+      </div>
+      <h3 class="minor-head">From research to company</h3>
+      <ol class="talks milestones">
+        {milestones.map((m) => (
+          <li><span class="talk-date">{m.date}</span><span>{m.text}</span></li>
+        ))}
+      </ol>
+      <h3 class="minor-head">Training</h3>
+      <p class="prose">{training} <a href="/contact.html">Get in touch</a> about collaborations, licensing or training.</p>
     </div>
   </section>
 

@@ -34,10 +34,11 @@ const grants = [...funded]
       <p class="prose ai-intro">{aiIntro}</p>
       <ul class="ai-grid">
         {aiProjects.map((p) => (
-          <li>
+          <li class:list={[{ featured: p.featured }]}>
             <h3>{p.title}</h3>
             <p>{p.text}</p>
             {p.people && <p class="ai-people">{p.people}</p>}
+            {p.link && <p class="ai-link"><a href={p.link.href}>{p.link.label}</a></p>}
           </li>
         ))}
       </ul>

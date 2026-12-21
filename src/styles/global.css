@@ -191,6 +191,8 @@ main { flex: 1; padding-top: 3rem; padding-bottom: 5rem; }
 .ai-grid li { background: var(--panel); border: 1px solid var(--rule); border-radius: 3px; padding: 1.1rem 1.25rem; }
 .ai-grid h3 { font-size: 1.12rem; margin: 0 0 0.4rem; }
 .ai-grid p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.ai-grid li.featured { grid-column: 1 / -1; background: var(--paper); border-color: var(--accent); }
+.ai-grid .ai-link { margin-top: 0.5rem; font-size: 0.9rem; }
 .ai-grid .ai-people { margin-top: 0.6rem; font-size: 0.82rem; color: var(--faint); }
 .talks { list-style: none; margin: 0; padding: 0; }
 .talks li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); font-size: 0.93rem; }

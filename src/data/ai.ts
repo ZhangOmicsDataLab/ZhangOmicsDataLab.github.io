@@ -2,10 +2,17 @@
 export const aiIntro =
   'Machine learning has run through our work from the start: Runxuan’s PhD developed artificial neural network methods for classifying gene expression data. Today we build and apply large AI models to read gene regulation, protein structure and plant images, grounded in the accurate transcriptomes our methods produce.';
 
-export const aiProjects = [
+export const aiProjects: { title: string; text: string; people: string; link?: { label: string; href: string }; featured?: boolean }[] = [
+  {
+    title: 'GRouNdScale: simulating single-cell data with known networks',
+    text: 'A re-engineered, sparse version of the GRouNdGAN generative model that simulates single-cell RNA-seq data under a known gene regulatory network. It scales to whole transcriptomes on a single GPU, providing ground truth for benchmarking network inference methods.',
+    people: 'Milos Micik, Runxuan Zhang and colleagues',
+    featured: true,
+    link: { label: 'Code on GitHub', href: 'https://github.com/milos7250/GRouNdScale' },
+  },
   {
     title: 'Foundation models for gene regulation',
-    text: 'Large AI models trained on single-cell and bulk transcriptomes to infer gene regulatory networks in crops, together with scalable simulation of single-cell data to test them.',
+    text: 'Large AI models trained on single-cell and bulk transcriptomes to infer gene regulatory networks in crops.',
     people: 'Milos Micik (PhD, BBSRC DTP 2023–2027)',
   },
   {

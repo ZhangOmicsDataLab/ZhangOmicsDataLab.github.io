@@ -168,9 +168,11 @@ main { flex: 1; padding-top: 3rem; padding-bottom: 5rem; }
   .people { grid-template-columns: repeat(2, 1fr); gap: 1.75rem 1rem; }
 }
 
-.group-photo { margin: 3.5rem 0 0; }
-.group-photo img { width: 100%; border-radius: 2px; }
-.group-photo figcaption { font-size: 0.85rem; color: var(--faint); margin-top: 0.6rem; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 3.5rem 0 0; }
+.gallery figure { margin: 0; }
+.gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 2px; }
+.gallery figcaption { font-size: 0.85rem; color: var(--faint); margin-top: 0.6rem; }
+@media (max-width: 860px) { .gallery { grid-template-columns: 1fr; } }
 
 .grant-role { color: var(--faint); }
 .minor-note { color: var(--muted); margin: 0 0 1.25rem; }

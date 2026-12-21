@@ -1,6 +1,6 @@
 // The group's AI work. Sources: Runxuan's CV (Dec 2026) and team bios.
 export const aiIntro =
-  'Machine learning has run through our work from the start: Runxuan’s PhD developed artificial neural network methods for classifying gene expression data. Today we build and apply large AI models to read gene regulation, protein structure and plant images, grounded in the accurate transcriptomes our methods produce.';
+  'Machine learning has run through our work from the start: Runxuan’s PhD developed artificial neural network methods for classifying gene expression data. Today we build and apply large AI models to read gene regulation and protein structure, grounded in the accurate transcriptomes our methods produce.';
 
 export const aiProjects: { title: string; text: string; people: string; link?: { label: string; href: string }; featured?: boolean }[] = [
   {
@@ -19,11 +19,6 @@ export const aiProjects: { title: string; text: string; people: string; link?: {
     title: 'AI protein structure modelling',
     text: 'Using AI-predicted protein structures to link genes to traits in barley and identify key genes for crop improvement.',
     people: 'William Melhuish (PhD, BBSRC DTP 2026–2030)',
-  },
-  {
-    title: 'Deep learning for biological images',
-    text: 'Computer vision models for instance segmentation and phenotyping from plant images.',
-    people: 'Milos Micik',
   },
   {
     title: 'AI agents for transcriptomics',

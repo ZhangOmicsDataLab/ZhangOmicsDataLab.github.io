@@ -207,6 +207,7 @@ main { flex: 1; padding-top: 3rem; padding-bottom: 5rem; }
 .spinout { border: 1px solid var(--accent); border-radius: 3px; padding: 1.25rem 1.5rem; margin: 0 0 0.5rem; max-width: 46rem; }
 .spinout .eyebrow { margin: 0 0 0.35rem; font-size: 0.72rem; }
 .spinout h3 { font-size: 1.35rem; margin: 0 0 0.5rem; }
-.spinout p:last-child { margin: 0; color: var(--muted); }
+.spinout p { margin: 0; color: var(--muted); }
+.spinout .ai-link { margin-top: 0.75rem; font-size: 0.92rem; }
 .milestones { max-width: 46rem; }
 .milestones li { grid-template-columns: 6.5rem 1fr; }

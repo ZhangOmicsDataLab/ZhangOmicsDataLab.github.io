@@ -4,6 +4,7 @@ export const translationIntro =
 
 export const sharp = {
   name: 'SHARP Genomic Analytics',
+  link: 'https://www.linkedin.com/company/87127279/',
   text: 'Founded by Runxuan Zhang in 2024, SHARP Genomic Analytics is a spin-out from The James Hutton Institute that commercialises our computational platform for rapid, accurate and powerful RNA-seq analysis.',
 };
 

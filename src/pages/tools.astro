@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
+import publications from '../data/publications.json';
 
 const tools = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
@@ -25,9 +26,16 @@ const tools = (await getCollection('projects')).sort((a, b) => a.data.order - b.
 
   <section class="section split">
     <h2 class="section-title">Publications</h2>
-    <div class="prose">
-      <p>Our full and up-to-date publication list is on Google Scholar.</p>
-      <p><a class="btn" href={site.scholar}>View publications on Google Scholar</a></p>
+    <div>
+      <p class="minor-note">Selected recent papers. The full list is on <a href={site.scholar}>Google Scholar</a>.</p>
+      <ol class="pubs">
+        {publications.map((p) => (
+          <li>
+            <p class="pub-title"><a href={`https://doi.org/${p.doi}`}>{p.title}</a></p>
+            <p class="pub-meta">{p.authors.split(/(Zhang R)/).map((part) => part === 'Zhang R' ? <strong>{part}</strong> : part)}. <em>{p.journal}</em>, {p.year}.</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 </Base>

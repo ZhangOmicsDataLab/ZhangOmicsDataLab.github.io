@@ -3,11 +3,11 @@ import Base from '../layouts/Base.astro';
 import funded from '../data/funded-projects.json';
 import { themes } from '../data/themes';
 
-// Funder strings end in a year or year range, e.g. "BBSRC, 2024-2026".
-const grants = funded.map((p) => {
-  const m = p.funder.match(/,?\s*(\d{4}(?:\s*-\s*\d{4})?)\s*$/);
-  return { title: p.title, funder: m ? p.funder.slice(0, m.index).trim() : p.funder, years: m ? m[1].replace(/\s*-\s*/, '–') : '' };
-}).sort((a, b) => parseInt(b.years) - parseInt(a.years)); // newest first
+const roles: Record<string, string> = { PI: 'Principal Investigator', 'Co-I': 'Co-Investigator' };
+// Newest first: by start year, then end year.
+const grants = [...funded]
+  .sort((a, b) => b.years.localeCompare(a.years))
+  .map((g) => ({ ...g, years: g.years.replace('-', '–'), role: roles[g.role] ?? g.role }));
 ---
 <Base title="Research">
   <header class="page-head">
@@ -35,7 +35,7 @@ const grants = funded.map((p) => {
           <span class="grant-years">{g.years}</span>
           <div>
             <p class="grant-title">{g.title}</p>
-            <p class="grant-funder">{g.funder}</p>
+            <p class="grant-funder">{g.funder}{g.role && <span class="grant-role"> · {g.role}</span>}</p>
           </div>
         </li>
       ))}

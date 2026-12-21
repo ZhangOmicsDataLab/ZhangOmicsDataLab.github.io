@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import funded from '../data/funded-projects.json';
 import { themes } from '../data/themes';
+import { aiIntro, aiProjects, aiTalks } from '../data/ai';
 
 const roles: Record<string, string> = { PI: 'Principal Investigator', 'Co-I': 'Co-Investigator' };
 // Newest first: by start year, then end year.
@@ -25,6 +26,29 @@ const grants = [...funded]
         </li>
       ))}
     </ol>
+  </section>
+
+  <section class="section split" id="ai">
+    <h2 class="section-title">AI for biology</h2>
+    <div>
+      <p class="prose ai-intro">{aiIntro}</p>
+      <ul class="ai-grid">
+        {aiProjects.map((p) => (
+          <li class:list={[{ featured: p.featured }]}>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+            {p.people && <p class="ai-people">{p.people}</p>}
+            {p.link && <p class="ai-link"><a href={p.link.href}>{p.link.label}</a></p>}
+          </li>
+        ))}
+      </ul>
+      <h3 class="minor-head">Recent talks on AI</h3>
+      <ul class="talks">
+        {aiTalks.map((t) => (
+          <li><span class="talk-date">{t.date}</span><span><span class="talk-title">{t.title}</span>, <span class="talk-venue">{t.venue}</span></span></li>
+        ))}
+      </ul>
+    </div>
   </section>
 
   <section class="section split">

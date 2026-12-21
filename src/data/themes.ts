@@ -8,7 +8,7 @@ export const themes = [
     text: 'Improvement of protein and splice junction coverage in shotgun proteomics.',
   },
   {
-    title: 'Gene regulatory networks',
-    text: 'Gene regulatory network inference using co-expression networks and large foundation models.',
+    title: 'AI and gene regulatory networks',
+    text: 'Gene regulatory network inference using co-expression networks, large foundation models and other AI methods.',
   },
 ];

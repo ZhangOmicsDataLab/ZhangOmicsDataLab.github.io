@@ -1,7 +1,7 @@
 ---
 name: Runxuan Zhang
 role: Team Leader, Senior Computational Biologist
-photo: ../../assets/team/Runxuan.png
+photo: ../../assets/team/Runxuan.jpg
 order: 1
 links:
   - { label: Email, text: runxuan.zhang@hutton.ac.uk, href: "mailto:runxuan.zhang@hutton.ac.uk" }

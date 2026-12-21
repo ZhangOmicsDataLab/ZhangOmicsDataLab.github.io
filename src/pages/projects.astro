@@ -1,13 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
 import funded from '../data/funded-projects.json';
+import { themes } from '../data/themes';
+
+// Funder strings end in a year or year range, e.g. "BBSRC, 2024-2026".
+const grants = funded.map((p) => {
+  const m = p.funder.match(/,?\s*(\d{4}(?:\s*-\s*\d{4})?)\s*$/);
+  return { title: p.title, funder: m ? p.funder.slice(0, m.index).trim() : p.funder, years: m ? m[1].replace(/\s*-\s*/, '–') : '' };
+}).sort((a, b) => parseInt(b.years) - parseInt(a.years)); // newest first
 ---
-<Base title="Projects">
-  <section class="funded">
-    <h2>Recent Funded Projects</h2>
-    <ul>
-      {funded.map((p) => (
-        <li><strong>{p.title}</strong> {p.funder}</li>
+<Base title="Research">
+  <header class="page-head">
+    <h1>Research</h1>
+    <p class="lead">We develop computational methods and software that turn high-throughput omics data into reliable biological insight.</p>
+  </header>
+
+  <section class="section split">
+    <h2 class="section-title">Themes</h2>
+    <ol class="themes themes-stack">
+      {themes.map((t) => (
+        <li>
+          <h3>{t.title}</h3>
+          <p>{t.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section split">
+    <h2 class="section-title">Funded projects</h2>
+    <ul class="grants">
+      {grants.map((g) => (
+        <li>
+          <span class="grant-years">{g.years}</span>
+          <div>
+            <p class="grant-title">{g.title}</p>
+            <p class="grant-funder">{g.funder}</p>
+          </div>
+        </li>
       ))}
     </ul>
   </section>

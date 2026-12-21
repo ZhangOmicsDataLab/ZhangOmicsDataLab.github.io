@@ -4,18 +4,27 @@ import logo from '../assets/lab/logo.svg';
 import { site } from '../data/site';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+// Tool pages live under /projects/ but belong to the Tools section.
+const current = path.startsWith('/projects/') ? '/tools' : path;
 const section = (href: string) => {
   const base = href.replace(/\.html$/, '');
-  return base === '/' ? path === '/' || path === '/index.html' : path === base || path.startsWith(`${base}/`) || path === href;
+  return base === '/' ? current === '/' || current === '/index.html' : current === base || current === href;
 };
 ---
 <header class="site-header">
-  <nav aria-label="Main">
-    <a class="logo" href="/"><Image src={logo} alt={`${site.lab} logo`} height={32} /></a>
-    <ul>
-      {site.nav.map((item) => (
-        <li><a href={item.href} aria-current={section(item.href) ? 'page' : undefined}>{item.label}</a></li>
-      ))}
-    </ul>
-  </nav>
+  <div class="wrap">
+    <a class="brand" href="/">
+      <Image src={logo} alt="" height={40} loading="eager" />
+      <span class="brand-text">
+        <span class="brand-sub">{site.institute}</span>
+      </span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {site.nav.map((item) => (
+          <li><a href={item.href} aria-current={section(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
 </header>

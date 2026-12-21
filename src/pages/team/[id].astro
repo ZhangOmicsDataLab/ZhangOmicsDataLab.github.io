@@ -9,24 +9,33 @@ export async function getStaticPaths() {
 
 const { member } = Astro.props;
 const { Content } = await render(member);
-const { name, heading, photo, links, interests } = member.data;
+const { name, role, photo, links, interests } = member.data;
 const grouped = Object.entries(Object.groupBy(links, (l) => l.label));
 ---
 <Base title={name}>
-  <article class="detail">
-    <Image class="avatar-lg" src={photo} alt={name} width={400} height={400} />
-    <h1>{heading ?? name}</h1>
-    <div class="prose"><Content /></div>
-    <dl class="prose">
-      {grouped.map(([label, items]) => (
+  <p class="crumb"><a href="/team.html">People</a></p>
+  <article class="profile">
+    <aside class="profile-side">
+      <Image class="portrait" src={photo} alt={name} width={480} height={480} loading="eager" />
+      <dl class="meta">
+        {grouped.map(([label, items]) => (
+          <>
+            <dt>{label}</dt>
+            {items!.map((l) => (<dd><a href={l.href}>{l.text}</a></dd>))}
+          </>
+        ))}
+      </dl>
+    </aside>
+    <div class="profile-main">
+      <h1>{name}</h1>
+      <p class="person-role">{role}</p>
+      <div class="prose"><Content /></div>
+      {interests && (
         <>
-          <dt>{label}:</dt>
-          <dd>
-            {items!.map((l, i) => (<>{i > 0 && '; '}<a href={l.href}>{l.text}</a></>))}
-          </dd>
+          <h2 class="minor-head">Research interests</h2>
+          <ul class="tags">{interests.split(/\s*,\s*/).map((i) => <li>{i}</li>)}</ul>
         </>
-      ))}
-      {interests && (<><dt>Interests:</dt><dd>{interests}</dd></>)}
-    </dl>
+      )}
+    </div>
   </article>
 </Base>

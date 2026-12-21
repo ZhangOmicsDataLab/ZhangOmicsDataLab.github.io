@@ -8,16 +8,18 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, links } = project.data;
+const { title, summary, links } = project.data;
 ---
-<Base title={title}>
-  <article class="detail project-detail">
+<Base title={title} description={summary}>
+  <p class="crumb"><a href="/tools.html">Tools &amp; Publications</a></p>
+  <article class="article">
     <h1>{title}</h1>
-    <div class="prose"><Content /></div>
+    <p class="lead">{summary}</p>
     {links.length > 0 && (
-      <dl class="prose">
-        {links.map((l) => (<><dt>{l.label}:</dt><dd><a href={l.href}>{l.href}</a></dd></>))}
-      </dl>
+      <p class="actions">
+        {links.map((l) => (<a class="btn" href={l.href}>{l.label}</a>))}
+      </p>
     )}
+    <div class="prose"><Content /></div>
   </article>
 </Base>

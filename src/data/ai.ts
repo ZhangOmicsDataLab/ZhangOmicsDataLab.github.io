@@ -5,7 +5,7 @@ export const aiIntro =
 export const aiProjects: { title: string; text: string; people: string; link?: { label: string; href: string }; featured?: boolean }[] = [
   {
     title: 'GRouNdScale: simulating single-cell data with known networks',
-    text: 'A re-engineered, sparse version of the GRouNdGAN generative model that simulates single-cell RNA-seq data under a known gene regulatory network. It scales to whole transcriptomes on a single GPU, providing ground truth for benchmarking network inference methods.',
+    text: 'A re-engineered, sparse version of the GRouNdGAN generative model that simulates single-cell RNA-seq data under a known gene regulatory network. It stores only the network connections that exist, so it reproduces the original model’s simulation quality in 16% of the training time with 84% lower estimated carbon emissions, and trains on all 16,789 target genes of the PBMC dataset on a single GPU. The simulated data provide ground truth for benchmarking network inference methods.',
     people: 'Milos Micik, Runxuan Zhang and colleagues',
     featured: true,
     link: { label: 'Code on GitHub', href: 'https://github.com/milos7250/GRouNdScale' },

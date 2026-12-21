@@ -22,7 +22,7 @@ export const aiProjects: { title: string; text: string; people: string; link?: {
   },
   {
     title: 'AI agents for transcriptomics',
-    text: 'Practical AI agents that help biologists run and interpret RNA-seq analyses, taught at our 2026 summer school.',
+    text: 'Practical AI agents that help biologists run and interpret RNA-seq analyses.',
     people: '',
   },
 ];
